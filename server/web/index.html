@@ -120,7 +120,7 @@
   @media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
   .today { color: var(--teal); font-weight: 700; letter-spacing: .1em; font-size: 17px; }
   .temp { font-weight: 800; line-height: .95; color: transparent; -webkit-text-stroke: 4px var(--cyan);
-    font-size: min(180px, 26vw); white-space: nowrap; } /* full size; only shrinks on very narrow screens */
+    font-size: 180px; font-size: min(180px, 26vw); white-space: nowrap; } /* full size; only shrinks on very narrow screens */
   .place { color: var(--dim); font-size: 13.5px; margin-top: 2px; }
   .cond { display: flex; align-items: center; gap: 10px; }
   .cond svg { width: 56px; height: 56px; }
@@ -561,7 +561,7 @@
 <script>
 const ICONS = {"clear_night": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12,12 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0\" fill=\"#F5F5FF\"/><path d=\"M15,9 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0\" fill=\"#000000\"/></svg>", "cloudy": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8,14.5 m-3.3,0 a3.3,3.3 0 1,0 6.6,0 a3.3,3.3 0 1,0 -6.6,0\" fill=\"#F5F5FF\"/><path d=\"M12.5,12 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0\" fill=\"#F5F5FF\"/><path d=\"M17,14 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0\" fill=\"#F5F5FF\"/><path d=\"M13,17 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#F5F5FF\"/></svg>", "partial": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7,7 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0\" fill=\"#00D9FF\"/><path d=\"M8,14.5 m-3.3,0 a3.3,3.3 0 1,0 6.6,0 a3.3,3.3 0 1,0 -6.6,0\" fill=\"#F5F5FF\"/><path d=\"M12.5,12 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0\" fill=\"#F5F5FF\"/><path d=\"M17,14 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0\" fill=\"#F5F5FF\"/><path d=\"M13,17 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#F5F5FF\"/></svg>", "rainy": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7.5,12.5 m-3.1,0 a3.1,3.1 0 1,0 6.2,0 a3.1,3.1 0 1,0 -6.2,0\" fill=\"#F5F5FF\"/><path d=\"M12,10.2 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#F5F5FF\"/><path d=\"M16.5,12.2 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0\" fill=\"#F5F5FF\"/><path d=\"M12.5,15 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0\" fill=\"#F5F5FF\"/><path d=\"M8,18 L7,22 L8.5,22 L9.5,18 Z\" fill=\"#FFD400\"/><path d=\"M12,19 L11,23 L12.5,23 L13.5,19 Z\" fill=\"#FFD400\"/><path d=\"M16,18 L15,22 L16.5,22 L17.5,18 Z\" fill=\"#FFD400\"/></svg>", "snowy": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7.5,12.5 m-3.1,0 a3.1,3.1 0 1,0 6.2,0 a3.1,3.1 0 1,0 -6.2,0\" fill=\"#F5F5FF\"/><path d=\"M12,10.2 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#F5F5FF\"/><path d=\"M16.5,12.2 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0\" fill=\"#F5F5FF\"/><path d=\"M12.5,15 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0\" fill=\"#F5F5FF\"/><path d=\"M8,20 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0\" fill=\"#00D9FF\"/><path d=\"M12.5,21 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0\" fill=\"#00D9FF\"/><path d=\"M17,20 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0\" fill=\"#00D9FF\"/></svg>", "sunny": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12,12 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0\" fill=\"#00D9FF\"/><path d=\"M11,2 L13,2 L13,5.5 L11,5.5 Z\" fill=\"#00D9FF\"/><path d=\"M11,18.5 L13,18.5 L13,22 L11,22 Z\" fill=\"#00D9FF\"/><path d=\"M2,11 L5.5,11 L5.5,13 L2,13 Z\" fill=\"#00D9FF\"/><path d=\"M18.5,11 L22,11 L22,13 L18.5,13 Z\" fill=\"#00D9FF\"/></svg>", "windy": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3,8 L17,8 L17,9.5 L3,9.5 Z\" fill=\"#00E0B8\"/><path d=\"M3,12.2 L20,12.2 L20,13.7 L3,13.7 Z\" fill=\"#00E0B8\"/><path d=\"M3,16.4 L13,16.4 L13,17.9 L3,17.9 Z\" fill=\"#00E0B8\"/></svg>", "logo": "<svg viewBox=\"0 0 108 108\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20,50 L26,50 L26,64 L20,64 Z\" fill=\"#00E0B8\"/><path d=\"M23,66 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#00E0B8\"/><path d=\"M28,46 L74,46 L74,68 L28,68 Z\" fill=\"#00D9FF\"/><path d=\"M32,68 L38,68 L38,90 L32,90 Z\" fill=\"#00E0B8\"/><path d=\"M44,68 L50,68 L50,90 L44,90 Z\" fill=\"#00E0B8\"/><path d=\"M54,68 L60,68 L60,90 L54,90 Z\" fill=\"#00E0B8\"/><path d=\"M66,68 L72,68 L72,90 L66,90 Z\" fill=\"#00E0B8\"/><path d=\"M32,87 L38,87 L38,90 L32,90 Z\" fill=\"#F5F5FF\"/><path d=\"M44,87 L50,87 L50,90 L44,90 Z\" fill=\"#F5F5FF\"/><path d=\"M54,87 L60,87 L60,90 L54,90 Z\" fill=\"#F5F5FF\"/><path d=\"M66,87 L72,87 L72,90 L66,90 Z\" fill=\"#F5F5FF\"/><path d=\"M66,34 L90,34 L90,54 L66,54 Z\" fill=\"#00D9FF\"/><path d=\"M84,44 L98,44 L98,54 L84,54 Z\" fill=\"#00D9FF\"/><path d=\"M92,45 L98,45 L98,53 L92,53 Z\" fill=\"#F5F5FF\"/><path d=\"M68,34 L63,14 L70,13 L76,33 Z\" fill=\"#00E0B8\"/><path d=\"M66.5,13.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#00E0B8\"/><path d=\"M88,34 L93,14 L86,13 L80,33 Z\" fill=\"#00E0B8\"/><path d=\"M89.5,13.5 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0\" fill=\"#00E0B8\"/><path d=\"M68,30 L72,30 L72,36 L68,36 Z\" fill=\"#00E0B8\"/><path d=\"M75,30 L79,30 L79,36 L75,36 Z\" fill=\"#00E0B8\"/><path d=\"M80,42 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0\" fill=\"#C2185B\"/><path d=\"M95,49 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0\" fill=\"#C2185B\"/></svg>"};
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 $("logo").innerHTML = ICONS.logo;
 
 // Same buckets as the app's WeatherCondition.kt.
@@ -596,7 +596,7 @@ let locations = [], active = null, lastSnapshot = null, lastHistory = null;
 // Which forecast to show: "average" (all sources combined) or one source's own version.
 let sourceSel = "average";
 try { sourceSel = localStorage.getItem("wd-source") || "average"; } catch (e) {}
-const view = () => (sourceSel !== "average" && lastSnapshot?.by_source?.[sourceSel]) || lastSnapshot;
+const view = () => (sourceSel !== "average" && lastSnapshot && lastSnapshot.by_source && lastSnapshot.by_source[sourceSel]) || lastSnapshot;
 
 async function api(path, method = "GET") {
   const res = await fetch(path, { method });
@@ -619,7 +619,7 @@ function renderTabs() {
   $("tabs").innerHTML = "";
   locations.forEach(loc => {
     const b = document.createElement("button");
-    b.className = loc.id === active?.id ? "active" : "";
+    b.className = (active && loc.id === active.id) ? "active" : "";
     b.textContent = shortName(loc);
     if (loc.id === "home") b.insertAdjacentHTML("beforeend", '<span class="badge">HOME</span>');
     b.onclick = () => { active = loc; renderTabs(); loadWeather(); };
@@ -633,7 +633,8 @@ function renderTabs() {
 
 async function loadLocations(keepId) {
   locations = (await api("/api/locations")).locations;
-  active = locations.find(l => l.id === (keepId ?? active?.id)) || locations[0] || null;
+  const wantId = keepId != null ? keepId : (active ? active.id : undefined);
+  active = locations.find(l => l.id === wantId) || locations[0] || null;
   renderTabs();
   renderLocList();
 }
@@ -758,7 +759,7 @@ const MOON = (() => {
     return {
       name: todayEv ? NAMES[todayEv.q] : BETWEEN[prev.q],
       lit, waxing, age: lastNew ? (now - lastNew.time) / 86400000 : null,
-      fullName: todayEv?.q === 2 ? (blue(todayEv) ? "Blue Moon" : named(todayEv)) : null,
+      fullName: todayEv && todayEv.q === 2 ? (blue(todayEv) ? "Blue Moon" : named(todayEv)) : null,
       upcoming: upcoming.map(e => ({ name: NAMES[e.q], q: e.q, time: e.time, nick: e.q === 2 ? (blue(e) ? "Blue Moon" : named(e)) : null })),
     };
   }
@@ -787,8 +788,8 @@ function renderSourcePicker() {
     `<button data-src="${key}" class="${(view() === all ? "average" : sourceSel) === key ? "active" : ""}"
       ${ok ? "" : "disabled title=\"Unavailable right now\""}><i></i>${esc(text)}${temp != null ? ` <b>${deg(temp)}</b>` : ""}</button>`;
   $("srcpick").innerHTML = btn("average", "Average", all.temp_f, true) + order.map(k => {
-    const own = all.by_source?.[k];
-    return btn(k, SOURCE_NAMES[k] || k, own?.temp_f, !!own);
+    const own = all.by_source && all.by_source[k];
+    return btn(k, SOURCE_NAMES[k] || k, own ? own.temp_f : undefined, !!own);
   }).join("");
   $("srcpick").querySelectorAll("button").forEach(b => b.onclick = () => {
     sourceSel = b.dataset.src;
@@ -879,7 +880,7 @@ function renderWeather() {
   const when = new Date(s.fetched_at);
   $("updated").textContent = "Updated " + when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }) +
     " · next " + hm(nextSlot());
-  const rec = active?.id === "home"
+  const rec = active && active.id === "home"
     ? '<span class="pill"><i></i>Updated &amp; recorded every 3 h</span>'
     : '<span class="pill" title="Only Home is recorded; history for this city comes from the archive"><i style="background:#9A9AB0"></i>Updated every 3 h · not recorded</span>';
   $("pills").innerHTML = rec + ` <span class="pill" title="Where these numbers come from"><i style="background:var(--cyan)"></i>${esc(s.source_label || "")}</span>`;
@@ -1068,9 +1069,9 @@ function renderLocList() {
 async function removeLocation(loc) {
   if (loc.id === "home") return;  // the server's own location can't be removed
   if (!confirm(`Remove ${loc.name}?`)) return;
-  const wasActive = active?.id === loc.id;
+  const wasActive = !!active && active.id === loc.id;
   await api("/api/locations?id=" + encodeURIComponent(loc.id), "DELETE");
-  await loadLocations(wasActive ? "home" : active?.id);
+  await loadLocations(wasActive ? "home" : (active ? active.id : undefined));
   if (wasActive) loadWeather();
 }
 
@@ -1242,7 +1243,7 @@ function hScrollbar(box) {
   });
   box.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
-  new ResizeObserver(update).observe(box);
+  if (window.ResizeObserver) new ResizeObserver(update).observe(box);   // iOS 12 has none
   new MutationObserver(update).observe(box, { childList: true, subtree: true });
   update();
 }
